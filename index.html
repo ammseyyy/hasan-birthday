@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Hasan 🖤</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 22px;
+}
+
+/* LOCK */
+#lockScreen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 8px;
+  border-radius: 10px;
+  border: none;
+  background: #111;
+  color: white;
+  cursor: pointer;
+}
+
+/* MAIN */
+.container {
+  display: none;
+  padding: 20px;
+}
+
+/* CHAT */
+.chat {
+  max-width: 350px;
+  margin: auto;
+  text-align: left;
+}
+
+.msg {
+  padding: 10px;
+  border-radius: 15px;
+  margin: 5px;
+  width: fit-content;
+  max-width: 80%;
+}
+
+.me { background: #1f1f1f; margin-left: auto; }
+.you { background: #111; }
+
+/* HEART */
+.heart {
+  position: fixed;
+  top: 100%;
+  animation: float 5s linear;
+}
+
+@keyframes float {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOUND -->
+<audio id="kissSound" src="kiss.mp3"></audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <p>Some distances…</p>
+  <p>are not measured in kilometers 🖤</p>
+</div>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <h2>Only Hasan can open this 🖤</h2>
+  <input type="password" id="pass">
+  <button onclick="unlock()">Open 🖤</button>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+<h1>Hasan 🖤</h1>
+
+<p>Coimbatore ➝ Pudukkottai 📍<br>~200km but still close to my heart 🖤</p>
+
+<!-- CHAT -->
+<div class="chat" id="chat"></div>
+
+<!-- BUTTONS -->
+<button onclick="showMessage('miss')">Miss pannriya 🖤</button>
+<button onclick="showMessage('sorry')">Click this 🖤</button>
+<button onclick="showMessage('love')">One more 🖤</button>
+
+<p id="message"></p>
+
+<!-- SECRET -->
+<button onclick="secret()">Don't click 🖤</button>
+<p id="secretMsg"></p>
+
+</div>
+
+<script>
+
+// PLAY SOUND
+function playKiss() {
+  let sound = document.getElementById("kissSound");
+  sound.currentTime = 0;
+  sound.play();
+}
+
+// INTRO FLOW
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("lockScreen").style.display = "flex";
+}, 3000);
+
+// PASSWORD
+function unlock() {
+  if(document.getElementById("pass").value === "ammu") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    startChat();
+  } else {
+    alert("Wrong 🖤");
+  }
+}
+
+// AUTO CHAT WITH SOUND
+let messages = [
+  {text:"Hasan 😭🖤", type:"me"},
+  {text:"enna da ammu 🖤", type:"you"},
+  {text:"romba miss panren da… mwaaah 😭🖤", type:"me"},
+  {text:"naan kooda da patteyy 🖤", type:"you"},
+  {text:"unna hurt panniten… sorry da 😔🖤", type:"me"},
+  {text:"seri vidu… mwaaah 🖤", type:"you"},
+  {text:"illa Hasan… seriously sorry da 😭🖤 mwaaah", type:"me"}
+];
+
+let index = 0;
+
+function startChat() {
+  let interval = setInterval(() => {
+    if(index >= messages.length) {
+      clearInterval(interval);
+      return;
+    }
+
+    let msg = document.createElement("div");
+    msg.className = "msg " + messages[index].type;
+    msg.innerText = messages[index].text;
+
+    document.getElementById("chat").appendChild(msg);
+
+    // play sound when mwaaah appears
+    if(messages[index].text.includes("mwaaah")) {
+      playKiss();
+    }
+
+    index++;
+  }, 1200);
+}
+
+// BUTTON MESSAGES
+function showMessage(type) {
+  let msg = "";
+
+  if(type === "miss") {
+    msg = "Ammuuu 😭🖤 unna romba miss panren Hasan… mwaaah 🖤";
+    playKiss();
+  }
+
+  if(type === "sorry") {
+    msg = "Hasan… naan panninadhu nala nee hurt aana… really sorry da 😔🖤 please forgive me… mwaaah 🖤";
+    playKiss();
+  }
+
+  if(type === "love") {
+    msg = "Nee dhan en comfort Hasan 🖤😭 I love you da… mwaaah 🖤";
+    playKiss();
+  }
+
+  document.getElementById("message").innerText = msg;
+}
+
+// SECRET
+function secret() {
+  document.getElementById("secretMsg").innerText =
+  "Nee dhan en safest place Hasan 🖤😭… mwaaah forever 🖤";
+  playKiss();
+}
+
+// HEARTS
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "🖤";
+  h.style.left = Math.random()*100+"vw";
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
